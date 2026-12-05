@@ -3,7 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    ports:
-      - "2318:80" # Porta local:porta container (Nginx)
+    restart: unless-stopped
+    expose:
+      - "80"
     environment:
       NODE_ENV: production
